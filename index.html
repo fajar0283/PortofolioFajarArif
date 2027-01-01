@@ -29,6 +29,8 @@ small,.box b,nav a:hover{color:var(--t)}:focus-visible{outline-color:var(--t)}ar
 .role{color:var(--t);font-size:.85rem;font-weight:600;letter-spacing:.08em;margin-bottom:1.5rem;position:relative}
 #mode{background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:2rem;padding:.25rem .9rem;transition:transform .15s}#mode:hover{transform:scale(1.06)}
 body,article,.box div{transition:background-color .3s,color .3s}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--v);border-radius:50%;pointer-events:none;z-index:50;mix-blend-mode:difference;display:none;transition:width .2s,height .2s,margin .2s,background .2s}#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--v)}
+@media (pointer:fine) and (prefers-reduced-motion:no-preference){#cur.on{display:block}}
 </style></head><body>
 <header class="w"><nav><b>FAJAR ARIF</b><div><a href="#tentang">Tentang</a><a href="#karya">Karya</a><a href="#pengalaman">Pengalaman</a><a href="#kontak">Kontak</a><button id="mode" type="button"></button></div></nav>
 <div class="hero"><h1>Fajar Arif</h1><p class="role">Graphic Design</p><img class="me" src="assets/foto-fajar-arif.webp" alt="Foto Fajar Arif"><a class="btn" href="https://wa.me/6285117004987" target="_blank" rel="noopener">Hubungi WhatsApp</a></div></header>
@@ -58,4 +60,9 @@ const m=document.getElementById('mode'),root=document.documentElement,set=t=>{ro
 let saved;try{saved=localStorage.getItem('mode')}catch(e){}
 set(saved==='light'?'light':'dark');
 m.onclick=()=>{const t=root.dataset.theme==='light'?'dark':'light';set(t);try{localStorage.setItem('mode',t)}catch(e){}};
+const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');document.body.append(cur);
+let tx=0,ty=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;if(!cur.classList.contains('on')){cx=tx;cy=ty;cur.classList.add('on')}const host=d.open?d:document.body;if(cur.parentNode!==host)host.append(cur);cur.classList.toggle('big',!!e.target.closest('a,button,article'))});
+document.documentElement.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 </script></body></html>
