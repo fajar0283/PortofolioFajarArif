@@ -32,6 +32,16 @@ body,article,.box div{transition:background-color .3s,color .3s}
 #cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--v);border-radius:50%;pointer-events:none;z-index:50;mix-blend-mode:difference;display:none;transition:width .2s,height .2s,margin .2s,background .2s}#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--v)}
 @media (pointer:fine) and (prefers-reduced-motion:no-preference){#cur.on{display:block}}
 .nv,#up{position:fixed;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:#d4ff1f;color:#0a0a0a;font-size:1.3rem;font-weight:700}.nv{top:calc(50% - 1.4rem)}#up{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20}#up[hidden]{display:none}
+/* liquid glass */
+:root{--g:#ffffff12;--ge:#ffffff2e;--gs:#0006}:root[data-theme="light"]{--g:#ffffff80;--ge:#fff;--gs:#0000001c}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 22%,#d4ff1f40,transparent 26%),radial-gradient(circle at 88% 48%,#2fd6a833,transparent 30%),radial-gradient(circle at 28% 88%,#d4ff1f2b,transparent 28%)}
+nav,article,.box div,li,.f button,#mode,.btn,.nv,#up{background:linear-gradient(135deg,var(--g),#ffffff05 55%,var(--g));-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid var(--line);border-color:var(--ge);box-shadow:inset 0 1px 1px var(--ge),inset 0 -6px 14px #ffffff0a,0 10px 30px var(--gs)}
+nav{margin-top:.75rem;padding:.75rem 1.25rem;border-radius:2rem}li{border-radius:1rem;margin-bottom:.6rem;padding:.9rem 1.1rem}li:hover{background:var(--g);border-color:var(--t)}
+.btn,.f button[aria-pressed=true],.nv,#up{background:linear-gradient(160deg,#efffa8f2,#d4ff1fcc 45%,#c2ee0ae6);color:#0a0a0a;border-color:#ffffff80;box-shadow:inset 0 1px 2px #fff,inset 0 -5px 10px #6b850040,0 8px 24px #d4ff1f33}
+.btn{position:relative;overflow:hidden}.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffb3 50%,transparent 65%);translate:-110% 0;transition:translate .6s}.btn:hover::after,.btn:focus-visible::after{translate:110% 0}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.rv{opacity:0}
+@media(prefers-reduced-motion:reduce){.btn::after{display:none}}
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Arial' font-weight='900' text-anchor='middle' fill='%23d4ff1f'%3EF%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Fajar Arif, Graphic Designer"><meta property="og:description" content="Portofolio desain grafis: branding, media sosial, dan desain cetak.">
 </head><body>
@@ -49,8 +59,8 @@ body,article,.box div{transition:background-color .3s,color .3s}
 <li><b>Aisha Tennis Cup 2025</b><span>Key visual, creative designer, social media designer</span></li>
 <li><b>Perang Bintang</b><span>Key visual, creative designer, social media designer</span></li>
 <li><b>A2T Management</b><span>Desainer grafis</span></li></ul></section></main>
-<footer id="kontak"><h2>Ayo berkolaborasi</h2><a class="btn" href="https://wa.me/6285117004987" target="_blank" rel="noopener">Hubungi WhatsApp</a>
-<p><a href="mailto:fajararifsy@gmail.com">fajararifsy@gmail.com</a><br><a href="https://instagram.com/fajar__arff" target="_blank" rel="noopener">Instagram @fajar__arff</a><br><a href="https://instagram.com/panrita_crtv" target="_blank" rel="noopener">Studio @panrita_crtv</a></p></footer>
+<footer id="kontak"><h2>Ayo berkolaborasi</h2><div class="act"><a class="btn" href="https://wa.me/6285117004987" target="_blank" rel="noopener">Hubungi WhatsApp</a><a class="btn" href="https://instagram.com/fajar__arff" target="_blank" rel="noopener">Instagram @fajar__arff</a><a class="btn" href="https://instagram.com/panrita_crtv" target="_blank" rel="noopener">Studio @panrita_crtv</a><a class="btn" href="mailto:fajararifsy@gmail.com">Kirim email</a></div>
+<p>fajararifsy@gmail.com</p></footer>
 <dialog><img alt=""></dialog>
 <script>
 const $=q=>[...document.querySelectorAll(q)],d=document.querySelector('dialog'),big=d.querySelector('img'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -75,4 +85,7 @@ $('.z').forEach(b=>b.addEventListener('click',()=>{at=shown().indexOf(b.querySel
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
 const up=document.createElement('button');up.id='up';up.type='button';up.textContent='↑';up.hidden=true;up.setAttribute('aria-label','Kembali ke atas');up.onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});document.body.append(up);
 addEventListener('scroll',()=>{up.hidden=scrollY<600},{passive:true});
+if(!calm&&'IntersectionObserver'in window){
+const io=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{const el=e.target;if(!e.isIntersecting){el.classList.add('rv');return}if(e.intersectionRatio<.1||!el.classList.contains('rv'))return;el.classList.remove('rv');const y=e.boundingClientRect.top<0?'-32px':'32px';el.animate([{opacity:0,translate:'0 '+y},{opacity:1,translate:'0 0'}],{duration:700,delay:90*n++,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})},{threshold:[0,.1]});
+$('section h2,.bio p,.box div,.f,article,li,footer h2,.act .btn,footer p').forEach(el=>{el.classList.add('rv');io.observe(el)});}
 </script></body></html>
